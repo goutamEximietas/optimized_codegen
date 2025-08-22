@@ -1,10 +1,10 @@
 from fastapi import FastAPI
-from app.api import tasks
+from app.api import router
 
-app = FastAPI(title="Warehouse Orchestration Service")
+app = FastAPI(title="Warehouse Orchestration Service", version="1.0.0")
 
-app.include_router(tasks.router, prefix="/tasks")
+app.include_router(router)
 
-@app.get("/health")
+@app.get("/health", tags=["Health"])
 async def health_check():
     return {"status": "ok"}

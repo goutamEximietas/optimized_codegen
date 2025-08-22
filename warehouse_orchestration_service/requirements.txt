@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+aiokafka
+paho-mqtt
+grpcio
+neo4j
+pytest
+httpx

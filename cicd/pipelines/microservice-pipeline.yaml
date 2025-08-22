@@ -1,0 +1,65 @@
+name: Microservice CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - feature/**
+      - release/**
+      - hotfix/**
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run linter
+        run: |
+          # Example linter command
+          npm run lint
+
+  sast:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run SAST scan
+        run: |
+          # Example SAST tool command
+          npm run sast-scan
+
+  dast:
+    runs-on: ubuntu-latest
+    needs: sast
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run DAST scan
+        run: |
+          # Example DAST tool command
+          npm run dast-scan
+
+  dependency-scan:
+    runs-on: ubuntu-latest
+    needs: dast
+    steps:
+      - uses: actions/checkout@v3
+      - name: Dependency scanning
+        run: |
+          # Example dependency scanning command
+          npm audit
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    needs: dependency-scan
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build and push Docker image
+        run: |
+          # Build and push commands
+          docker build -t myrepo/microservice:latest .
+          docker push myrepo/microservice:latest
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml

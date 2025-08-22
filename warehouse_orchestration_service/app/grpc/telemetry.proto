@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package telemetry;
+
+service TelemetryService {
+  rpc SendTelemetry (TelemetryRequest) returns (TelemetryResponse);
+}
+
+message TelemetryRequest {
+  string device_id = 1;
+  string data = 2;
+}
+
+message TelemetryResponse {
+  bool success = 1;
+  string message = 2;
+}

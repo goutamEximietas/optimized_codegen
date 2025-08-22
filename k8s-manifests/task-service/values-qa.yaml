@@ -1,0 +1,13 @@
+replicaCount: 2
+image:
+  tag: qa-latest
+resources:
+  limits:
+    cpu: 400m
+    memory: 384Mi
+  requests:
+    cpu: 200m
+    memory: 192Mi
+env:
+  - name: ENVIRONMENT
+    value: "qa"

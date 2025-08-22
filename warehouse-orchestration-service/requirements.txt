@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+paho-mqtt
+grpcio
+grpcio-tools
+pytest
+httpx

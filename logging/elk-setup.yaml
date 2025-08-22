@@ -1,0 +1,51 @@
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: elasticsearch-logging
+  namespace: logging
+spec:
+  version: 7.10.0
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      elasticsearch.yml: |
+        xpack.security.enabled: true
+        xpack.ilm.enabled: true
+        xpack.ilm.policy:
+          phases:
+            hot:
+              min_age: 0ms
+              actions:
+                rollover:
+                  max_size: 50gb
+                  max_age: 180d
+            cold:
+              min_age: 180d
+              actions:
+                freeze: {}
+            delete:
+              min_age: 7y
+              actions:
+                delete: {}
+    podTemplate:
+      spec:
+        containers:
+        - name: elasticsearch
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 2Gi
+            requests:
+              cpu: 500m
+              memory: 1Gi
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 100Gi
+        storageClassName: gp2

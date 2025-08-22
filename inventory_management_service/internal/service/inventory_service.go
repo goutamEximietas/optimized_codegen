@@ -1,39 +1,44 @@
 package service
 
 import (
-	"inventory_management_service/internal/model"
+	"context"
+	"encoding/json"
 	"log"
+
+	"github.com/go-redis/redis/v8"
 )
 
 type InventoryService struct {
-	inventory map[string]int
+	redisClient *redis.Client
 }
 
-func NewInventoryService() *InventoryService {
-	return &InventoryService{
-		inventory: make(map[string]int),
+func NewInventoryService(cfg *Config) *InventoryService {
+	client := redis.NewClient(&redis.Options{
+		Addr:     cfg.RedisAddr,
+		Password: cfg.RedisPassword,
+		DB:       cfg.RedisDB,
+	})
+	return &InventoryService{redisClient: client}
+}
+
+func (s *InventoryService) GetInventory(ctx context.Context, productCode string) (int, error) {
+	val, err := s.redisClient.Get(ctx, productCode).Result()
+	if err == redis.Nil {
+		return 0, nil
+	} else if err != nil {
+		return 0, err
 	}
-}
-
-func (s *InventoryService) GetInventory(productId string) *model.Inventory {
-	qty, ok := s.inventory[productId]
-	if !ok {
-		qty = 0
+	var quantity int
+	if err := json.Unmarshal([]byte(val), &quantity); err != nil {
+		return 0, err
 	}
-	return &model.Inventory{
-		ProductID:        productId,
-		AvailableQuantity: qty,
+	return quantity, nil
+}
+
+func (s *InventoryService) SetInventory(ctx context.Context, productCode string, quantity int) error {
+	data, err := json.Marshal(quantity)
+	if err != nil {
+		return err
 	}
-}
-
-func (s *InventoryService) UpdateInventory(productId string, quantity int) *model.Inventory {
-	// Update inventory quantity
-	s.inventory[productId] = quantity
-	log.Printf("Inventory updated for product %s: %d", productId, quantity)
-	return s.GetInventory(productId)
-}
-
-func (s *InventoryService) ProcessOrderEvent(orderEvent string) {
-	// TODO: Parse orderEvent JSON and update inventory accordingly
-	log.Printf("Received order event: %s", orderEvent)
+	return s.redisClient.Set(ctx, productCode, data, 0).Err()
 }

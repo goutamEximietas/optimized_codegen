@@ -1,0 +1,17 @@
+{
+  "dashboard": {
+    "title": "Request Failures",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "HTTP 5xx Errors",
+        "targets": [
+          {
+            "expr": "sum(rate(http_requests_total{status=~"5.."}[5m])) by (service)",
+            "legendFormat": "{{service}}"
+          }
+        ]
+      }
+    ]
+  }
+}

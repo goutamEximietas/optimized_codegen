@@ -1,0 +1,13 @@
+replicaCount: 1
+image:
+  tag: dev-latest
+resources:
+  limits:
+    cpu: 300m
+    memory: 256Mi
+  requests:
+    cpu: 150m
+    memory: 128Mi
+env:
+  - name: ENVIRONMENT
+    value: "development"

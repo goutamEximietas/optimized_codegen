@@ -1,36 +1,29 @@
 # Task Service Helm Chart
 
-This Helm chart deploys the Task Service microservice.
+## Overview
+This Helm chart deploys the Task Service microservice with configurable parameters for different environments.
 
-## Usage
-
-To install the chart:
-
+## Installation
 ```bash
-helm install my-task-service ./task-service
+helm install task-service ./task-service -f values.yaml -f values-<environment>.yaml
 ```
 
-## Configuration
+Replace `<environment>` with one of `dev`, `qa`, `staging`, or `production`.
 
-The following table lists the configurable parameters of the Task Service chart and their default values:
+## Usage
+- Customize values in the environment-specific values files.
+- The chart includes resource requests and limits, readiness and liveness probes.
 
-| Parameter           | Description                       | Default           |
-|---------------------|---------------------------------|-------------------|
-| replicaCount        | Number of replicas               | 2                 |
-| image.repository    | Docker image repository          | task-service      |
-| image.tag           | Docker image tag                 | latest            |
-| image.pullPolicy    | Image pull policy                | IfNotPresent      |
-| service.type        | Kubernetes service type          | ClusterIP         |
-| service.port        | Service port                    | 80                |
-| resources.limits.cpu | CPU limit                      | 500m              |
-| resources.limits.memory | Memory limit                | 512Mi             |
-| resources.requests.cpu | CPU request                  | 250m              |
-| resources.requests.memory | Memory request            | 256Mi             |
+## Upgrade
+```bash
+helm upgrade task-service ./task-service -f values.yaml -f values-<environment>.yaml
+```
 
-## Deployment
+## Rollback
+```bash
+helm rollback task-service <revision>
+```
 
-The chart deploys a Deployment and a Service for the Task Service.
-
-## License
-
-MIT
+## Notes
+- Ensure resource requests and limits are appropriate for your environment.
+- Readiness and liveness probes help maintain application health.

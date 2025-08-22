@@ -1,0 +1,9 @@
+kafka:
+  brokers:
+    - localhost:9092
+redis:
+  addr: localhost:6379
+  password: ""
+  db: 0
+server:
+  address: ":8080"

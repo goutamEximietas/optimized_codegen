@@ -1,0 +1,13 @@
+replicaCount: 3
+image:
+  tag: staging-latest
+resources:
+  limits:
+    cpu: 450m
+    memory: 448Mi
+  requests:
+    cpu: 225m
+    memory: 224Mi
+env:
+  - name: ENVIRONMENT
+    value: "staging"

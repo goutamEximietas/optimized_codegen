@@ -1,0 +1,25 @@
+apiVersion: security.istio.io/v1beta1
+kind: RequestAuthentication
+metadata:
+  name: task-service-jwt
+spec:
+  selector:
+    matchLabels:
+      app: task-service
+  jwtRules:
+  - issuer: "https://issuer.example.com"
+    jwksUri: "https://issuer.example.com/.well-known/jwks.json"
+---
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: task-service-authz
+spec:
+  selector:
+    matchLabels:
+      app: task-service
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        requestPrincipals: ["*"]

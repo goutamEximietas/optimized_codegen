@@ -1,0 +1,21 @@
+# Load and Security Test Schedule Configuration
+
+schedules:
+  - name: bi_weekly_load_test
+    cron: '0 2 * * 1,15'  # At 02:00 on day 1 and 15 of the month
+    job: run_load_tests
+
+  - name: monthly_security_scan
+    cron: '0 3 1 * *'  # At 03:00 on day 1 of every month
+    job: run_security_scans
+
+jobs:
+  run_load_tests:
+    script:
+      - python qa/tests/load/load_test_order_ingestion.py
+      - python qa/tests/load/load_test_inventory_updates.py
+
+  run_security_scans:
+    script:
+      - echo "Run SAST and DAST scans"
+      - echo "Generate security reports"

@@ -1,0 +1,17 @@
+{
+  "dashboard": {
+    "title": "Kafka Consumer Lag",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Consumer Lag",
+        "targets": [
+          {
+            "expr": "sum(kafka_consumergroup_lag) by (consumergroup)",
+            "legendFormat": "{{consumergroup}}"
+          }
+        ]
+      }
+    ]
+  }
+}

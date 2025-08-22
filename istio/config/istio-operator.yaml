@@ -1,0 +1,19 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: istio-control-plane
+  namespace: istio-system
+spec:
+  profile: default
+  components:
+    ingressGateways:
+      - name: istio-ingressgateway
+        enabled: true
+  values:
+    global:
+      jwtPolicy: first-party-jwt
+      proxy:
+        accessLogFile: "/dev/stdout"
+    pilot:
+      env:
+        PILOT_JWT_ENABLE: "true"
